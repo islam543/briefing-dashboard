@@ -1,0 +1,34 @@
+{
+ "facts": [
+  {
+   "id": "df_a1",
+   "key": "approver_name",
+   "label": "Approver name",
+   "value": "Omar Haddad",
+   "about": "Approval of the data room plan",
+   "saved_at": "2026-11-10T09:15:00+03:00",
+   "used_at": "2026-11-13T10:00:00+03:00",
+   "uses": 3
+  },
+  {
+   "id": "df_a2",
+   "key": "budget_amount",
+   "label": "Budget amount",
+   "value": "QAR 240,000",
+   "about": "Budget line for the cloud renewal",
+   "saved_at": "2026-11-12T08:41:00+03:00",
+   "used_at": "2026-11-12T08:41:00+03:00",
+   "uses": 1
+  },
+  {
+   "id": "df_a3",
+   "key": "greeting_ar",
+   "label": "التحية المفضلة",
+   "value": "مع أطيب التحيات",
+   "about": "تأكيد حضور اجتماع اللجنة",
+   "saved_at": "2026-11-08T12:00:00+03:00",
+   "used_at": null,
+   "uses": 0
+  }
+ ]
+}

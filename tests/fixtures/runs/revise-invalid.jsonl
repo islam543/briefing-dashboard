@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","cwd":"/tmp/briefing-work","session_id":"fake-session-skills","tools":["ToolSearch"],"mcp_servers":[{"name":"claude.ai Gmail","status":"connected"},{"name":"claude.ai Google Calendar","status":"connected"}],"model":"claude-sonnet-5-5","permissionMode":"dontAsk","apiKeySource":"none"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Working on it"}]}}

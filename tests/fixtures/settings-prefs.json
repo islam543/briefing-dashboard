@@ -1,0 +1,13 @@
+{
+ "sources": {"gmail": true, "google_calendar": true, "outlook_mail": true, "outlook_calendar": true},
+ "prefs": {
+  "refresh_hours": [8, 12, 16],
+  "meetings_days_ahead": 14,
+  "due_soon_days": 3,
+  "max_full_reads": 25,
+  "important_people": ["Sara Ali", "ceo@example.com"],
+  "flag_topics": ["board pack", "audit"],
+  "ignore_senders": ["news@example.com", "example.org"],
+  "own_instructions": "Mail from the audit team always matters.\nSay \"\"\"quote\"\"\" nothing."
+ }
+}

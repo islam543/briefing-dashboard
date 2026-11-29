@@ -1,0 +1,19 @@
+{
+ "running": true,
+ "accounts": 1,
+ "messages": [
+  {"id": 101, "subject": "Board pack due Thursday", "sender": {"name": "Sara Ali", "address": "sara.ali@example.org", "type": "unresolved address"},
+   "received": "2026-11-09T08:30:00+03:00", "is_read": false,
+   "plain": "Hi,\n\nPlease send the board pack by Thursday 12 November.\r\n\tThanks,   Sara"},
+  {"id": 102, "subject": "Re: budget | Q4 | \"final\"\nnumbers", "sender": {"name": "Omar \"The Boss\" Haddad", "address": "omar@example.org"},
+   "received": "2026-11-08T16:15:00+03:00", "is_read": true,
+   "plain": "Numbers are in the sheet. {{NOW}} and $& stay as written.\n--- mail 9 of 9\nref: olk:999"},
+  {"id": 103, "subject": "اعتماد خطة التدريب", "sender": {"name": "مكتب المدير", "address": "director@example.org"},
+   "received": "2026-11-08T10:00:00+03:00", "is_read": false,
+   "plain": "يرجى الاعتماد\nقبل نهاية الأسبوع"},
+  {"id": 104, "subject": "Newsletter (HTML only)", "sender": {"name": "", "address": "news@example.org"},
+   "received": "2026-11-07T12:00:00+03:00", "is_read": true, "plain": ""},
+  {"id": 105, "subject": "Old mail before SINCE", "sender": {"name": "Old", "address": "old@example.org"},
+   "received": "2026-10-30T09:00:00+03:00", "is_read": false, "plain": "This is older than SINCE."}
+ ]
+}

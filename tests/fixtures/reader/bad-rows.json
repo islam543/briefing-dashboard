@@ -1,0 +1,5 @@
+{"running": ["safari"], "tabs": {"safari": [{"url": "https://outlook.live.com/mail/0/", "rows": [
+ {"ref": "has space in it", "label": "Row with a bad ref", "unread": false},
+ {"ref": "AQQkGoodRefButNoLabel01=", "label": "   ", "unread": false},
+ {"ref": "short", "label": "Too short ref", "unread": false}
+]}]}}

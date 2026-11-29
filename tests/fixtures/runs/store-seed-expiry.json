@@ -1,0 +1,389 @@
+{
+ "schema_version": 1,
+ "generated_at": "2027-01-19T21:00:00+03:00",
+ "timezone": "Asia/Qatar",
+ "status": {
+  "last_run_at": "2027-01-19T21:00:00+03:00",
+  "last_run_kind": "refresh",
+  "last_run_ok": true,
+  "last_success_at": "2027-01-19T21:00:00+03:00",
+  "message": null,
+  "message_level": null,
+  "sources": {
+   "gmail": {
+    "state": "ok",
+    "detail": null,
+    "checked_at": "2027-01-19T21:00:00+03:00"
+   },
+   "google_calendar": {
+    "state": "ok",
+    "detail": null,
+    "checked_at": "2027-01-19T21:00:00+03:00"
+   },
+   "outlook_mail": {
+    "state": "not_connected",
+    "detail": "Microsoft 365 is not connected in Claude",
+    "checked_at": "2027-01-19T21:00:00+03:00"
+   },
+   "outlook_calendar": {
+    "state": "not_connected",
+    "detail": "Microsoft 365 is not connected in Claude",
+    "checked_at": "2027-01-19T21:00:00+03:00"
+   }
+  },
+  "schedule": {
+   "hours": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "stale_after_hours": 3
+  },
+  "usage": null,
+  "runs": []
+ },
+ "meetings": [
+  {
+   "id": "m_old",
+   "source": "google_calendar",
+   "ref": "ref_m_old",
+   "title": "m_old",
+   "start": "2027-01-12T09:00:00+03:00",
+   "end": "2027-01-12T10:00:00+03:00",
+   "all_day": false,
+   "online": false,
+   "location": null,
+   "organizer": null,
+   "attendee_count": null,
+   "my_response": null,
+   "link": null
+  },
+  {
+   "id": "m_new",
+   "source": "google_calendar",
+   "ref": "ref_m_new",
+   "title": "m_new",
+   "start": "2027-01-14T09:00:00+03:00",
+   "end": "2027-01-14T10:00:00+03:00",
+   "all_day": false,
+   "online": false,
+   "location": null,
+   "organizer": null,
+   "attendee_count": null,
+   "my_response": null,
+   "link": null
+  }
+ ],
+ "meeting_outcomes": [
+  {
+   "id": "o_m_x1",
+   "meeting_id": "m_x1",
+   "meeting_title": "Old outcome",
+   "meeting_start": "2027-01-05T10:00:00+03:00",
+   "summary": "s",
+   "decisions": [],
+   "action_items": [],
+   "evidence": [
+    {
+     "source": "gmail",
+     "ref": "r1",
+     "link": null,
+     "label": null
+    }
+   ],
+   "updated_at": "2027-01-06T10:00:00+03:00"
+  },
+  {
+   "id": "o_m_x2",
+   "meeting_id": "m_x2",
+   "meeting_title": "Recent outcome",
+   "meeting_start": "2027-01-07T10:00:00+03:00",
+   "summary": "s",
+   "decisions": [],
+   "action_items": [],
+   "evidence": [
+    {
+     "source": "gmail",
+     "ref": "r2",
+     "link": null,
+     "label": null
+    }
+   ],
+   "updated_at": "2027-01-08T10:00:00+03:00"
+  }
+ ],
+ "items": [
+  {
+   "id": "i_done_old",
+   "kind": "decision",
+   "title": "i_done_old",
+   "summary": "",
+   "importance": "medium",
+   "status": "done",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_done_old",
+   "link": null,
+   "received_at": "2027-01-19T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-18T09:00:00+03:00"
+  },
+  {
+   "id": "i_done_new",
+   "kind": "decision",
+   "title": "i_done_new",
+   "summary": "",
+   "importance": "medium",
+   "status": "done",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_done_new",
+   "link": null,
+   "received_at": "2027-01-19T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_email_old",
+   "kind": "important_email",
+   "title": "i_email_old",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_email_old",
+   "link": null,
+   "received_at": "2027-01-13T09:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_email_new",
+   "kind": "important_email",
+   "title": "i_email_new",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_email_new",
+   "link": null,
+   "received_at": "2027-01-14T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_dec_old",
+   "kind": "decision",
+   "title": "i_dec_old",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_dec_old",
+   "link": null,
+   "received_at": "2026-12-20T09:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_dec_new",
+   "kind": "decision",
+   "title": "i_dec_new",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_dec_new",
+   "link": null,
+   "received_at": "2026-12-22T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_dl_old",
+   "kind": "deadline",
+   "title": "i_dl_old",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": "2027-01-05",
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_dl_old",
+   "link": null,
+   "received_at": "2027-01-01T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_dl_edge",
+   "kind": "deadline",
+   "title": "i_dl_edge",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": "2027-01-06",
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_dl_edge",
+   "link": null,
+   "received_at": "2027-01-01T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_ai_nodue_old",
+   "kind": "action_item",
+   "title": "i_ai_nodue_old",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_ai_nodue_old",
+   "link": null,
+   "received_at": "2026-12-20T09:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_ai_nodue_new",
+   "kind": "action_item",
+   "title": "i_ai_nodue_new",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": null,
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_ai_nodue_new",
+   "link": null,
+   "received_at": "2026-12-22T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  },
+  {
+   "id": "i_ai_due_future",
+   "kind": "action_item",
+   "title": "i_ai_due_future",
+   "summary": "",
+   "importance": "medium",
+   "status": "open",
+   "due_date": "2027-01-25",
+   "due_time": null,
+   "owner": null,
+   "from": null,
+   "source": "gmail",
+   "ref": "ref_i_ai_due_future",
+   "link": null,
+   "received_at": "2026-11-01T10:00:00+03:00",
+   "meeting_id": null,
+   "needs_reply": false,
+   "first_seen_at": "2027-01-01T10:00:00+03:00",
+   "updated_at": "2027-01-19T10:00:00+03:00"
+  }
+ ],
+ "findings": [
+  {
+   "id": "f_old",
+   "title": "Old finding",
+   "detail": "",
+   "importance": "low",
+   "evidence": [
+    {
+     "source": "gmail",
+     "ref": "r3",
+     "link": null,
+     "label": null
+    }
+   ],
+   "updated_at": "2027-01-16T09:00:00+03:00"
+  },
+  {
+   "id": "f_new",
+   "title": "Recent finding",
+   "detail": "",
+   "importance": "low",
+   "evidence": [
+    {
+     "source": "gmail",
+     "ref": "r4",
+     "link": null,
+     "label": null
+    }
+   ],
+   "updated_at": "2027-01-18T10:00:00+03:00"
+  }
+ ],
+ "skills": {
+  "last_learn_at": "2027-01-19T13:00:00+03:00",
+  "last_learn_ok": true,
+  "custom_key_kept": "yes",
+  "proposals": [
+   {
+    "id": "s_keepme",
+    "name": "keep-me",
+    "title": "Keep me",
+    "state": "pending",
+    "version": 1,
+    "feedback": []
+   }
+  ]
+ }
+}

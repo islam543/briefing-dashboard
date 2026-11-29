@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Briefing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-title">
+      <h1>Briefing</h1>
+      <p class="today" id="today"></p>
+    </div>
+    <div class="masthead-status" id="masthead-status"></div>
+  </header>
+
+  <main id="main" class="main">
+    <div id="notices" class="notices"></div>
+    <div id="content"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Summaries are written by Claude from your mail, calendar and Slack mentions and can be wrong. Check the source before acting. It only reads your mail, calendar and Slack mentions: it never sends, replies to, changes or deletes anything there.</p>
+    <p class="footer-time" id="data-time"></p>
+  </footer>
+</div>
+<!-- app.js loads the data file (../data/data.js, or a validated ?data= override) and renders the page. -->
+<script src="app.js"></script>
+</body>
+</html>

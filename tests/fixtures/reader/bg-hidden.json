@@ -1,0 +1,16 @@
+{
+ "running": ["safari"],
+ "frontmost": null,
+ "tabs": {
+  "safari": [
+   {"url": "https://www.example.org/news", "selected": true},
+   {"url": "https://outlook.live.com/mail/0/", "rows": [
+    {"ref": "AQQkStaleRow00000001=", "label": "Unread Stale row from before the tab went to the background", "unread": true}
+   ], "rows_after_reload": [
+    {"ref": "AQQkFreshRow00000001=", "label": "Unread Fresh row 1", "unread": true},
+    {"ref": "AQQkFreshRow00000002=", "label": "Fresh row 2", "unread": false},
+    {"ref": "AQQkFreshRow00000003=", "label": "Unread Fresh row 3", "unread": true}
+   ]}
+  ]
+ }
+}

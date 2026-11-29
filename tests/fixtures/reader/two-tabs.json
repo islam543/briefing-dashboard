@@ -1,0 +1,10 @@
+{
+ "running": ["safari", "chrome"],
+ "tabs": {
+  "safari": [
+   {"url": "https://outlook.live.com/mail/0/inbox", "rows": [{"ref": "AQQkFirstTabRow00000001=", "label": "First tab row", "unread": false}]},
+   {"url": "https://outlook.office.com/mail/", "rows": [{"ref": "AQQkSecondTabRow0000001=", "label": "Second tab row", "unread": false}]}
+  ],
+  "chrome": [{"url": "https://outlook.office365.com/mail/", "rows": [{"ref": "AQQkChromeTabRow0000001=", "label": "Chrome row", "unread": false}]}]
+ }
+}

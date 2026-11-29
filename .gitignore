@@ -1,0 +1,14 @@
+# Runtime state (dev mode keeps it inside app/)
+app/config
+app/data/
+app/logs/
+app/work/
+app/updates/
+# Private keys never go in the repo (the update signing key lives in ~/.briefing-dashboard)
+*.pem
+# Test temp output
+tests/out/
+.DS_Store
+app/dashboard/data.js
+tests/eval/out/
+dist/

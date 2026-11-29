@@ -1,0 +1,13 @@
+{
+ "running": ["safari"],
+ "tabs": {
+  "safari": [
+   {"url": "https://www.example.org/news"},
+   {"url": "https://outlook.live.com/mail/0/", "selected": true, "row_px": 40, "view_rows": 10, "rows": [
+    {"ref": "AQQkADAwATM0MDAAMS1hYjEyLTAwAi0wMAoAEAAAAAAAAAAAAAAAAAAAAAE=", "label": "Unread Sara Ali Board pack due Thursday 10:30 AM Please send the board pack by Thursday 12 November.", "unread": true},
+    {"ref": "AQQkADAwATM0MDAAMS1hYjEyLTAwAi0wMAoAEAAAAAAAAAAAAAAAAAAAAAI=", "label": "Omar \"The Boss\" Haddad Re: budget | Q4 | final\nnumbers 9:15 AM Numbers are in the sheet, {{NOW}} and $& stay as written.", "unread": false},
+    {"ref": "AQQkADAwATM0MDAAMS1hYjEyLTAwAi0wMAoAEAAAAAAAAAAAAAAAAAAAAAM=", "label": "Unread مكتب المدير اعتماد خطة التدريب Yesterday يرجى الاعتماد قبل نهاية الأسبوع", "unread": true}
+   ]}
+  ]
+ }
+}

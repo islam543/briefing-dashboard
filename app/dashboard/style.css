@@ -1,0 +1,1570 @@
+/* Briefing dashboard styles.
+   White theme only: the page looks the same in the Mac's light and dark appearance.
+   Tokens by role on :root; components use only these. Every pair below was checked on white for
+   WCAG AA: 4.5:1 for text, 3:1 for control borders, status borders and the focus ring.
+   Two text colours (text, muted) plus the link colour. */
+
+:root {
+  color-scheme: light;
+
+  --bg-app: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f3;
+  --border: #e4e3df;          /* quiet: secondary cards and lines between rows */
+  --border-strong: #c8c7c1;   /* the main card */
+  --border-control: #84837d;  /* buttons and fields, 3.8:1 */
+  --text: #1f1f1d;            /* dark, not black: 16.5:1 */
+  --text-muted: #595853;      /* 7.1:1 */
+  --accent: #1c5cab;          /* links and buttons: 6.6:1 */
+  --accent-hover: #184f95;
+  --on-accent: #ffffff;
+  --focus: #1c5cab;
+  --backdrop: rgba(0, 0, 0, 0.45);
+
+  --crit-text: #a11d1d;       /* 6.8:1 on its tint */
+  --crit-bg: #fdeceb;
+  --crit-border: #d1605a;     /* 3.8:1 */
+  --warn-text: #7a4a00;       /* 6.7:1 on its tint */
+  --warn-bg: #fdf1d8;
+  --ok-text: #1c6b2a;         /* 5.8:1 on its tint */
+  --ok-bg: #e6f4e8;
+  --info-text: #184f95;       /* 7.1:1 on its tint */
+  --info-bg: #e8f0fb;
+  --neutral-text: var(--text-muted);
+  --neutral-bg: #efeee9;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol, pre {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* Text from mail can be one very long word; never let it push the page wider. */
+.row-body,
+.block,
+.skill,
+.notice-text,
+.source-note,
+.added-list {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- page frame ---------- */
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.masthead h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.today {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.masthead-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.status-line {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.chip-state {
+  font-weight: 600;
+}
+
+.chip--ok .icon,
+.chip--ok .chip-state {
+  color: var(--ok-text);
+}
+
+.chip--neutral .icon,
+.chip--neutral .chip-state {
+  color: var(--neutral-text);
+}
+
+.chip--critical {
+  border-color: var(--crit-border);
+  background: var(--crit-bg);
+}
+
+.chip--critical .icon,
+.chip--critical .chip-state {
+  color: var(--crit-text);
+}
+
+/* Off: dashed outline and a pause icon, so it reads as off without relying on colour. */
+.chip--off {
+  border-style: dashed;
+  border-color: var(--border-control);
+  background: var(--bg-subtle);
+}
+
+.chip--off .icon,
+.chip--off .chip-state {
+  color: var(--neutral-text);
+}
+
+/* Source chips are switches (contract section 15): links with a 28 px tall target. */
+a.chip {
+  min-height: 28px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.chip:hover {
+  border-color: var(--accent);
+}
+
+a.chip:focus-visible {
+  border-radius: 999px;
+}
+
+.chip-hint,
+.chip-waiting {
+  max-width: 34rem;
+  font-size: 14px;
+  text-align: right;
+}
+
+.chip-hint {
+  color: var(--text-muted);
+}
+
+.chip-waiting {
+  color: var(--info-text);
+  font-weight: 600;
+}
+
+/* Empty: out of the flex flow (no extra gap) but still in the page, so the status is announced. */
+.chip-hint:empty,
+.chip-waiting:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.source-note {
+  max-width: 34rem;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: right;
+}
+
+.main {
+  margin-top: 20px;
+}
+
+.footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.footer p {
+  max-width: 72ch;
+}
+
+.footer-time {
+  margin-top: 4px;
+}
+
+.footer-time:empty {
+  display: none;
+}
+
+/* ---------- notices ---------- */
+
+.notices {
+  display: grid;
+  gap: 8px;
+}
+
+.notices:not(:empty) {
+  margin-bottom: 20px;
+}
+
+/* A tint and an icon, no border: the icon shape and the hidden label carry the level, not the colour. */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--info-bg);
+  color: var(--text);
+}
+
+.notice .icon {
+  margin-top: 3px;
+  color: var(--info-text);
+}
+
+.notice--warning {
+  background: var(--warn-bg);
+}
+
+.notice--warning .icon {
+  color: var(--warn-text);
+}
+
+.notice--critical {
+  background: var(--crit-bg);
+}
+
+.notice--critical .icon {
+  color: var(--crit-text);
+}
+
+.notice--inline {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+/* ---------- columns and cards ---------- */
+
+/* Needs you first, then a clear gap, then the quieter cards (contract section 21). */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.col:empty {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Secondary cards: white on white with a quiet line, small titles. All the same look. */
+.card {
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.card--wide {
+  margin-top: 16px;
+}
+
+.card--setup {
+  padding: 32px 24px;
+}
+
+.setup-text {
+  font-size: 17px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* The main card: the one large element under the masthead. Larger title and more room, same white. */
+.card--primary {
+  padding: 24px 28px 26px;
+  border-color: var(--border-strong);
+}
+
+.card--primary .card-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card--primary .card-count {
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+.card--primary .card-note {
+  max-width: 72ch;
+  margin-top: 4px;
+}
+
+.card--primary .rows {
+  margin-top: 12px;
+}
+
+.card--primary .row {
+  padding: 14px 0;
+}
+
+.card--primary .row:last-child {
+  padding-bottom: 0;
+}
+
+.card--primary .empty {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* ---------- "Needs you" as a table, 1000 px and wider (contract section 32) ---------- */
+
+/* One column per fact: what to do, from whom, where, when it came, when it is due. app.js draws the table
+   only from 1000 px (TABLE in app.js; narrower: the stacked rows below). Fixed layout, so a long title or sender wraps in
+   its own column and never widens the page. Each entry is a <tbody>: its row of cells, then a full-width
+   row for the draft, the message and the buttons. */
+.needs-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.needs-col--from { width: 17%; }
+.needs-col--where { width: 7rem; }
+.needs-col--arrived { width: 8rem; }
+.needs-col--due { width: 11.5rem; }
+
+/* A quiet header: the column names are labels, the values are what he reads. */
+.needs-table th {
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.needs-table td {
+  min-width: 0;
+  padding: 0 16px 0 0;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.needs-table th:last-child,
+.needs-table td:last-child {
+  padding-right: 0;
+}
+
+.needs-item + .needs-item {
+  border-top: 1px solid var(--border);
+}
+
+.needs-main > td {
+  padding-top: 14px;
+}
+
+.needs-item > tr:last-child > td {
+  padding-bottom: 16px;
+}
+
+.needs-item:last-child > tr:last-child > td {
+  padding-bottom: 2px;
+}
+
+/* The action label sits above the title; the other cells start at the title's line, so one glance
+   along the title reads the whole row. 36 px = the 14 px row padding + the 22 px label line. */
+.needs-what .row-type {
+  margin-bottom: 2px;
+  line-height: 20px;
+}
+
+.needs-main > td:not(.needs-what) {
+  padding-top: 36px;
+}
+
+.needs-from {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.needs-source {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.needs-where .link {
+  font-size: 14px;
+}
+
+/* Dates and times: tabular numbers, never wrapped. */
+.needs-arrived,
+.needs-date,
+.needs-nodate {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.needs-due {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.needs-date {
+  display: block;
+  margin-top: 2px;
+}
+
+/* The full-width line under the cells: the draft or message, then the row's buttons. */
+.needs-line > td {
+  padding-top: 8px;
+}
+
+.needs-line > td > :first-child {
+  margin-top: 0;
+}
+
+/* The draft and the message keep a readable line length, the same width for both. */
+.needs-line .access-message {
+  max-width: 72ch;
+}
+
+.card-count {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.card-note {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.group-title {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.empty {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.group-title + .empty {
+  margin-top: 4px;
+}
+
+/* ---------- rows (needs you, deadlines, emails, access requests, decisions) ---------- */
+
+.rows {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.group-title + .rows {
+  margin-top: 2px;
+}
+
+.row {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.row--lead {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+}
+
+.row-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.row-lead-sub {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Needs you: one short line above the title with what to do ("Deadline", "To do", "Reply",
+   "Access request": a word, not a colour) and what places the row (due badge, arrival, "No date"). */
+.row-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 4px;
+}
+
+.row-type {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.row-when {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.row-when::before {
+  content: "\00B7";
+  margin-right: 10px;
+  color: var(--border-control);
+}
+
+.row-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.row-summary {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* Meta lines wrap item by item; each separator stays at the end of its item, never at a line start. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.meta--inline {
+  margin-top: 0;
+}
+
+.meta-item {
+  min-width: 0;
+}
+
+/* Short, fixed items (counts, times, links, tags) never split across lines. */
+.meta-item--keep {
+  white-space: nowrap;
+}
+
+/* The dot between meta items is decoration, so it takes the control-border grey, not a text colour. */
+.meta-item:not(:last-child)::after {
+  content: "\00B7";
+  margin: 0 7px;
+  color: var(--border-control);
+}
+
+.owner-you {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- badges and tags ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.badge--critical {
+  background: var(--crit-bg);
+  color: var(--crit-text);
+}
+
+.badge--warning {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: baseline;
+}
+
+.tag .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.tag--accent {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.tag--warning {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+/* ---------- links and buttons ---------- */
+
+/* At least 24 px tall, so "Open email" and "Open in Slack" are easy to hit. */
+.link {
+  display: inline-block;
+  min-height: 24px;
+  padding: 1px 0;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.btn--secondary {
+  border-color: var(--border-control);
+  background: var(--bg-surface);
+  color: var(--accent);
+}
+
+.btn--secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn--quiet {
+  padding-left: 8px;
+  padding-right: 8px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more-button {
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more-button:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- blocks (meeting outcomes, findings) ---------- */
+
+.blocks {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.block {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.block:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+.block:last-child {
+  padding-bottom: 0;
+}
+
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.block-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.block-date {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.block-text {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.sub-title {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.bullets,
+.steps {
+  margin-top: 2px;
+  padding-left: 1.25em;
+  font-size: 15px;
+}
+
+.bullets {
+  list-style: disc;
+}
+
+.steps {
+  list-style: decimal;
+}
+
+.bullets li,
+.steps li {
+  margin-top: 3px;
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.evidence-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.evidence-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  min-width: 0;
+  list-style: none;
+}
+
+.evidence-list li {
+  min-width: 0;
+}
+
+.evidence-text {
+  color: var(--text-muted);
+}
+
+/* ---------- suggested skills ---------- */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.skill.is-waiting {
+  border-color: var(--accent);
+}
+
+.skill-title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.skill-frequency {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.skill-full {
+  margin-top: 14px;
+}
+
+.skill-full summary {
+  display: list-item;
+  min-height: 24px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skill-body {
+  max-height: 24rem;
+  margin-top: 8px;
+  padding: 12px;
+  overflow: auto;
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.skill-waiting {
+  margin-top: 8px;
+  color: var(--info-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.skill-waiting:empty {
+  margin: 0;
+}
+
+.skills-added {
+  margin-top: 20px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.added-list {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.added-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  padding: 4px 0;
+}
+
+.added-title {
+  font-weight: 600;
+}
+
+.added-date {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---------- motion: only when the Mac allows it ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .more-button,
+  .link {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+}
+
+/* ---------- narrow windows ---------- */
+
+@media (max-width: 760px) {
+  .masthead-status {
+    align-items: flex-start;
+  }
+
+  .chips {
+    justify-content: flex-start;
+  }
+
+  .source-note,
+  .chip-hint,
+  .chip-waiting {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 16px 32px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card--primary {
+    padding: 20px 16px;
+  }
+
+  .card--primary .card-title {
+    font-size: 22px;
+  }
+
+  .columns {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .row--lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row-lead {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+}
+
+/* ---------- page edits (contract section 16) ---------- */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-small {
+  min-height: 28px;
+  min-width: 24px;
+  padding: 2px 10px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  border-color: var(--accent);
+}
+
+.row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* The row's "Copy draft" while its draft is open, and a line left with no button (app.js copyWhileClosed). */
+.row-tools[hidden],
+.row-tools [hidden] {
+  display: none;
+}
+
+.tag--neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn--quiet {
+  background: none;
+}
+
+.edit-dialog {
+  width: min(34rem, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 20px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  color: var(--text);
+  overflow: auto;
+}
+
+.edit-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+/* "Add" on Needs you: pick what to add, then the usual form opens. */
+.add-chooser {
+  width: min(24rem, calc(100vw - 32px));
+}
+
+.add-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.edit-title {
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.edit-fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field--check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field--check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.field--check label {
+  font-weight: 500;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edit-error {
+  min-height: 1.5em;
+  margin-top: 10px;
+  color: var(--crit-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edit-note {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- settings dialog (contract section 17) ---------- */
+
+.masthead-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.refresh-status:empty {
+  display: none;
+}
+
+.masthead-tools .btn-small:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.settings-dialog {
+  width: min(40rem, calc(100vw - 32px));
+}
+
+.settings-group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.settings-group legend {
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.field-hint--bad {
+  color: var(--crit-text);
+  font-weight: 600;
+}
+
+.hour-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hour-btn {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hour-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--crit-text);
+}
+
+@media (max-width: 520px) {
+  .hour-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- access requests (contract section 19) ---------- */
+
+.tag--ok {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.tag--critical {
+  background: var(--crit-bg);
+  color: var(--crit-text);
+}
+
+.access-to {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.access-to:empty {
+  display: none;
+}
+
+.access-missing {
+  color: var(--warn-text);
+  font-weight: 500;
+}
+
+.access-message {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.access-message summary {
+  min-height: 24px;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.access-subject {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.access-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.access-body {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+a.btn-small {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* "Open draft": the one main action on an access request. */
+.btn-small--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-small--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.access-actions {
+  align-items: center;
+}
+
+/* "In Mail app" and "Copy draft", under the message inside its disclosure. */
+.access-message .access-actions {
+  margin-top: 8px;
+}
+
+.access-copied {
+  color: var(--ok-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.access-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.access-address {
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- reply drafts (contract section 28) ---------- */
+
+/* The ready draft reuses the access request's "Message" block (.access-message, .access-body,
+   .access-actions). Only what differs is here. */
+/* The draft's own box: tag, text and its buttons. Row-level Edit stays outside it. */
+.draft-panel {
+  max-width: 72ch;
+  margin-top: 6px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+}
+
+.draft-body {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.draft-panel .access-actions {
+  margin-top: 10px;
+}
+
+/* "Claude needs 3 details from you to write the reply." */
+.draft-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* A drafting or failed notice sits in a row, so it is closer to the summary than the skill card's. */
+.row-body > .notice--inline,
+.needs-line .notice--inline {
+  margin-top: 8px;
+}
+
+/* The Make draft dialog: the item it is for, under the title. */
+.draft-for {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.draft-dialog .field-hint {
+  margin-top: -2px;
+}
+
+/* A hint under a checkbox lines up with its label, not with the box. */
+.field--check + .field-hint {
+  margin-top: -6px;
+  padding-left: 28px;
+}
+
+/* Settings: "What Claude remembers for drafts". Flex children use 1 1 auto (not flex: 1): the Dock app's
+   WebKit collapses a flex: 1 child to nothing inside an auto-height box. */
+.fact-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.fact:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fact-text {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fact-main {
+  font-size: 15px;
+}
+
+.fact-about {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.fact .btn-small {
+  flex: 0 0 auto;
+}

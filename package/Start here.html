@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Start here</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1f; --muted: #5c5c62; --border: #e2e2e0;
+    --accent: #0b63ce; --code-bg: #f0f0ee; --note-bg: #fff7e0; --note-border: #e8c766;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161618; --surface: #1f1f22; --text: #f2f2f4; --muted: #a4a4ab; --border: #34343a;
+      --accent: #6aa8ff; --code-bg: #2a2a2f; --note-bg: #2e2810; --note-border: #7a6522;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  section {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 16px;
+  }
+  h2 { font-size: 19px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .n {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  }
+  ol, ul { margin: 6px 0 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  b { font-weight: 650; }
+  code {
+    font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .note {
+    background: var(--note-bg); border: 1px solid var(--note-border); border-radius: 10px;
+    padding: 12px 14px; margin-top: 12px; font-size: 16px;
+  }
+  .muted { color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Briefing Dashboard</h1>
+  <p class="lead">One page on your Mac with your meetings, deadlines, decisions and the emails that need you. Claude reads your mail and calendar a few times a day and keeps it up to date. It only reads: it never sends, replies, changes or deletes anything.</p>
+
+  <section>
+    <h2><span class="n">1</span>Before you start</h2>
+    <ul>
+      <li><b>Claude Code</b> is on this Mac and signed in with your Claude account.</li>
+      <li>In Claude, open <b>Settings</b>, then <b>Connectors</b>, and connect <b>Gmail</b> and <b>Google Calendar</b>.</li>
+      <li>For Outlook, connect <b>Microsoft 365</b> there too if you can. A work account needs your IT admin to approve Claude once for the company. Until then, the page reads Outlook from your browser instead (step 4).</li>
+      <li>Optional: connect <b>Slack</b> there too, and the page also lists Slack messages that mention you (never direct messages). Claude can only read Slack, and you can switch it off on the page.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Install</h2>
+    <ol>
+      <li>Double-click <b>Install Briefing Dashboard</b> in this folder. A Terminal window opens and shows each step. It asks nothing and takes a few minutes. Leave the folder <b>Files (don't open)</b> alone: the installer uses it.</li>
+      <li>If your Mac asks whether Terminal may open files in your Downloads folder, click <b>Allow</b>.</li>
+      <li>At the end <b>Briefing Dashboard</b> opens in its own window, and its icon (a white square with a B) stays in your Dock.</li>
+    </ol>
+    <div class="note">
+      <b>If your Mac says it can't verify the file:</b> click <b>Done</b>. Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to "Install Briefing Dashboard", enter your Mac password, then click <b>Open</b>. This happens because the file came from AirDrop, email or a download, not from the App Store.
+    </div>
+    <p class="muted">If double-clicking opens a text editor instead of Terminal: open Terminal (in Applications, Utilities), type <code>zsh</code> and a space, drag <b>Install Briefing Dashboard</b> from this folder into the Terminal window, then press Return.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Every day: open it from the Dock</h2>
+    <ul>
+      <li>Click <b>Briefing Dashboard</b> in your Dock to see your page. You don't need Terminal, Finder or a browser for it.</li>
+      <li>Click <b>Refresh now</b> beside <b>Settings</b> to check your sources right away. The page updates when the refresh finishes.</li>
+      <li>Closing the window keeps it in the Dock: click the icon to bring it back. <b>Command-Q</b> quits it. The page keeps updating either way.</li>
+      <li>Links to an email, a meeting or a Slack message open in your browser.</li>
+      <li>Buttons on the page (Add, Edit, Settings, the source switches, suggested skills) work through a small app called <b>Briefing Helper</b>. Every change asks you to confirm in a Briefing Helper window. Click <b>Save</b> (pressing Return cancels, on purpose).</li>
+      <li>Your edits stay on the page. Your real mail and calendar are never changed.</li>
+      <li>The <b>Access requests</b> card lists emails asking you to arrange access for someone, with the person it should go to and a ready message. <b>Open draft</b> opens it in your mail and you press Send yourself. Claude never sends anything.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Outlook in your browser</h2>
+    <ol>
+      <li>In Chrome’s Mac menu bar, choose <b>View → Developer → Allow JavaScript from Apple Events</b>.</li>
+      <li>In Outlook Web, go to <b>Settings → Mail → Message handling</b>. Choose <b>Don’t automatically mark items as read</b> and <b>Never send a response</b> for read receipts, then save.</li>
+      <li>Turn off <b>Focused Inbox</b> in Outlook Web so the dashboard can check the entire inbox. Leave Outlook signed in with the reading pane on and the inbox open without a message selected.</li>
+      <li>In Briefing Dashboard, go to <b>Settings</b>, turn on <b>Read full messages from Outlook Web in Chrome</b>, and save. Keep the Chrome window with Outlook at least partly visible on your screen (not minimised, not fully covered, not on another desktop). You can work in another app; when Chrome is fully hidden, the page reads previews only.</li>
+    </ol>
+    <p class="muted">The dashboard uses message bodies for summaries, tasks and deadlines. The Outlook line at the top tells you when some messages could only be read as previews.</p>
+    <p class="muted">For previews in Safari, open <b>Safari → Settings → Advanced</b>, select <b>Show features for web developers</b>, then enable <b>Allow JavaScript from Apple Events</b> in the <b>Developer</b> tab.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>New versions from Islam</h2>
+    <p style="margin:0">You install this folder only once. After that, Islam sends you one file when there is a new version, for example <b>Briefing Dashboard Update 1.2.0.bdupdate</b>.</p>
+    <ol>
+      <li>Double-click the file, or drag it onto the <b>Briefing Dashboard</b> icon in your Dock.</li>
+      <li>A window asks <b>Install Briefing Dashboard update 1.2.0?</b> Click <b>Install</b>. Pressing Return cancels, on purpose.</li>
+      <li>Briefing Dashboard closes and opens again by itself. Your page, your changes and your settings stay.</li>
+    </ol>
+    <p class="muted">You don't need Terminal or this folder for it. The app only installs files that Islam made: each one carries his digital signature, and the app checks it first. If it says <b>This file is not a Briefing Dashboard update from Islam.</b>, don't use that file and tell Islam. If it says <b>The update could not be installed. Tell Islam.</b>, the version you had keeps working: send Islam a screenshot.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>If something looks wrong</h2>
+    <p style="margin:0">The top of the page says why, for example that Claude is signed out or that an update was skipped. Take a screenshot (Command-Shift-3) and send it to Islam. If the window says <b>Briefing Dashboard is not installed yet</b>, double-click <b>Install Briefing Dashboard</b> again. To remove everything, double-click <b>Uninstall Briefing Dashboard</b>; it asks before deleting anything.</p>
+  </section>
+</main>
+</body>
+</html>

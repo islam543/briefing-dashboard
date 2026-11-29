@@ -1,0 +1,4 @@
+{"type":"system","subtype":"init","cwd":"/tmp/briefing-work","session_id":"fake-session-skills","tools":["ToolSearch","mcp__claude_ai_Gmail__search_threads","mcp__claude_ai_Gmail__get_thread","mcp__claude_ai_Google_Calendar__list_events"],"mcp_servers":[{"name":"claude.ai Gmail","status":"connected"},{"name":"claude.ai Google Calendar","status":"connected"}],"model":"claude-sonnet-5-5","permissionMode":"dontAsk","apiKeySource":"none"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"tu_1","name":"mcp__claude_ai_Gmail__search_threads","input":{"query":"in:sent"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tu_1","content":[{"type":"text","text":"{\"threads\":[{\"id\":\"thr_l001aaaa\"}]}"}],"is_error":null}]}}
+{"type":"result","subtype":"error_max_turns","is_error":true,"num_turns":50,"duration_ms":300000,"usage":{"output_tokens":900},"structured_output":null}

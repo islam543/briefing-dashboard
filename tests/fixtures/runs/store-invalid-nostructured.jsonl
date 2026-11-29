@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","cwd":"/tmp/briefing-work","session_id":"fake-session-0001","tools":["ToolSearch","mcp__claude_ai_Gmail__search_threads"],"mcp_servers":[{"name":"claude.ai Gmail","status":"connected"}],"model":"claude-sonnet-5-5","permissionMode":"dontAsk","apiKeySource":"none"}
+{"type":"result","subtype":"success","is_error":false,"num_turns":9,"duration_ms":64000,"usage":{"output_tokens":3456},"modelUsage":{"claude-sonnet-5-5":{"outputTokens":3456}},"structured_output":null}

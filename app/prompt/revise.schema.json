@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal",
+    "change_summary"
+  ],
+  "properties": {
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "title",
+        "noticed",
+        "frequency",
+        "learned",
+        "steps",
+        "needs_from_you",
+        "skill_description",
+        "skill_body"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 48,
+          "description": "Short kebab-case skill name, e.g. weekly-board-update."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Plain title he will read, e.g. Weekly board update."
+        },
+        "noticed": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "What he does again and again, in one or two sentences."
+        },
+        "frequency": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "How often, e.g. Every Sunday morning (3 times in 2 weeks)."
+        },
+        "learned": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "What the skill learned from his examples: structure, tone, recipients, sources, timing."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "What Claude will do when he uses the skill."
+        },
+        "needs_from_you": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "description": "What Claude will ask him for each time. Empty if nothing."
+        },
+        "skill_description": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "One line telling Claude when to use this skill."
+        },
+        "skill_body": {
+          "type": "string",
+          "maxLength": 6000,
+          "description": "The skill instructions in Markdown, without frontmatter."
+        }
+      }
+    },
+    "change_summary": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "One or two plain sentences to him on what changed."
+    }
+  }
+}

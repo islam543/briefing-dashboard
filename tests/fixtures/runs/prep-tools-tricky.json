@@ -1,0 +1,32 @@
+{
+ "tools": [
+  "ToolSearch",
+  "mcp__claude_ai_Microsoft_365__search_teams_chat",
+  "mcp__claude_ai_Microsoft_365__get_mail_message",
+  "mcp__claude_ai_Microsoft_365__find_meeting_times",
+  "mcp__claude_ai_Microsoft_365__lookup_calendar",
+  "mcp__claude_ai_Microsoft_365__query_inbox",
+  "mcp__claude_ai_Microsoft_365__list_messages(*)",
+  "mcp__claude_ai_Microsoft_365__get mail",
+  "mcp__claude_ai_Microsoft_365__get_mail*",
+  "mcp__claude_ai_Microsoft_365__get_mailbox_settings",
+  "mcp__claude_ai_Microsoft_365__list_email_addresses",
+  "mcp__claude_ai_Microsoft_365__get_message_and_forward",
+  "mcp__claude_ai_Microsoft_365__search_and_reply_mail",
+  "mcp__claude_ai_Microsoft_365__get_inbox_rules",
+  "mcp__claude_ai_Microsoft_365__list_flagged_mail",
+  "mcp__claude_ai_Microsoft_365__read_and_archive_mail",
+  "mcp__claude_ai_Microsoft_365__list_draft_messages",
+  "mcp__claude_ai_Microsoft_365__get_calendar_invite",
+  "mcp__claude_ai_Microsoft_365__list_shared_calendars",
+  "mcp__claude_ai_Microsoft_365__search_files",
+  "mcp__claude_ai_Microsoft_365__getMailMessages",
+  "mcp__claude_ai_Microsoft_365__ListCalendarEvents",
+  "mcp__claude_ai_Microsoft_365__sendMail",
+  "mcp__claude_ai_Microsoft_365__",
+  "mcp__claude_ai_Microsoft_365_Extra__get_mail",
+  "mcp__other__get_mail"
+ ],
+ "mcp_servers": [],
+ "updated_at": "2026-11-09T07:00:00+03:00"
+}

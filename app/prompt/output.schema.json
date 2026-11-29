@@ -1,0 +1,195 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sources", "meetings", "meeting_outcomes", "items", "findings", "processed"],
+  "properties": {
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What happened with each source in THIS run.",
+      "required": ["gmail", "google_calendar", "outlook_mail", "outlook_calendar", "slack"],
+      "properties": {
+        "gmail": { "$ref": "#/$defs/source" },
+        "google_calendar": { "$ref": "#/$defs/source" },
+        "outlook_mail": { "$ref": "#/$defs/source" },
+        "outlook_calendar": { "$ref": "#/$defs/source" },
+        "slack": { "$ref": "#/$defs/source" }
+      }
+    },
+    "meetings": {
+      "type": "array",
+      "maxItems": 150,
+      "description": "Every calendar event in the meeting window, from each calendar you could read.",
+      "items": { "$ref": "#/$defs/meeting" }
+    },
+    "meeting_outcomes": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Results of meetings that already ended, only when a follow-up email or a Teams recap says what came out of them.",
+      "items": { "$ref": "#/$defs/outcome" }
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 80,
+      "description": "Deadlines, decisions, action items, important emails and access requests found in mail you read in this run.",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Up to 5 observations across several emails or meetings that he would want to know. Empty if nothing stands out.",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "processed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threads_seen", "threads_read"],
+      "properties": {
+        "threads_seen": { "type": "integer", "minimum": 0, "description": "Threads with activity after SINCE that you triaged from subject, sender and snippet." },
+        "threads_read": { "type": "integer", "minimum": 0, "description": "Threads you opened in full." },
+        "note": { "type": ["string", "null"], "maxLength": 300, "description": "Anything the maintainer should know about this run, e.g. a page limit was reached. null if nothing." }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["ok", "not_available", "error"],
+          "description": "ok: you called its tools in this run and they worked. not_available: no tools for it exist in this session. error: its tools exist but failed."
+        },
+        "detail": { "type": ["string", "null"], "maxLength": 200, "description": "Short reason when state is not ok, else null." }
+      }
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "ref"],
+      "properties": {
+        "source": { "type": "string", "enum": ["gmail", "outlook_mail", "google_calendar", "outlook_calendar", "teams", "slack"] },
+        "ref": { "type": "string", "maxLength": 300, "description": "The thread, message or event ID exactly as a tool returned it. Never invent one." },
+        "link": { "type": ["string", "null"], "maxLength": 1000, "description": "The viewUrl, htmlLink or webLink exactly as a tool returned it, or null." },
+        "label": { "type": ["string", "null"], "maxLength": 140, "description": "Short human label, such as the email subject." }
+      }
+    },
+    "meeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "ref", "title", "start", "end", "all_day", "online"],
+      "properties": {
+        "source": { "type": "string", "enum": ["google_calendar", "outlook_calendar"] },
+        "ref": { "type": "string", "maxLength": 300, "description": "Event ID exactly as the tool returned it." },
+        "title": { "type": "string", "maxLength": 200 },
+        "start": { "type": "string", "maxLength": 40, "description": "ISO 8601 with UTC offset, e.g. 2026-11-09T10:00:00+03:00. All-day events: the date at 00:00 local time." },
+        "end": { "type": "string", "maxLength": 40, "description": "Same format as start." },
+        "all_day": { "type": "boolean" },
+        "online": { "type": "boolean", "description": "true if the event has a video-call link." },
+        "location": { "type": ["string", "null"], "maxLength": 200 },
+        "organizer": { "type": ["string", "null"], "maxLength": 120 },
+        "attendee_count": { "type": ["integer", "null"], "minimum": 0 },
+        "my_response": { "type": ["string", "null"], "enum": ["accepted", "declined", "tentative", "needs_action", "organizer", null] },
+        "link": { "type": ["string", "null"], "maxLength": 1000, "description": "htmlLink or webLink exactly as returned, or null." }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meeting_source", "meeting_ref", "summary", "decisions", "action_items", "evidence"],
+      "properties": {
+        "meeting_source": { "type": "string", "enum": ["google_calendar", "outlook_calendar"] },
+        "meeting_ref": { "type": "string", "maxLength": 300, "description": "The ref of the meeting this outcome belongs to." },
+        "summary": { "type": "string", "maxLength": 600, "description": "Two or three plain sentences: what the meeting concluded." },
+        "decisions": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 300 } },
+        "action_items": {
+          "type": "array",
+          "maxItems": 15,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["task"],
+            "properties": {
+              "task": { "type": "string", "maxLength": 300 },
+              "owner": { "type": ["string", "null"], "maxLength": 80 },
+              "due_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+          }
+        },
+        "evidence": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/$defs/ref" }, "description": "The follow-up emails or Teams recap the outcome is based on." }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "title", "summary", "importance", "status", "source", "ref", "received_at", "needs_reply"],
+      "properties": {
+        "existing_id": { "type": ["string", "null"], "maxLength": 40, "description": "If this updates an item listed in CURRENT STATE, copy its id. Otherwise null." },
+        "kind": { "type": "string", "enum": ["deadline", "decision", "action_item", "important_email", "access_request"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 400, "description": "One or two plain sentences: what it is and why it matters to him." },
+        "importance": { "type": "string", "enum": ["high", "medium", "low"] },
+        "status": { "type": "string", "enum": ["open", "done", "cancelled"] },
+        "due_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Absolute YYYY-MM-DD. Resolve relative dates against the date the email was sent. null if none or unclear." },
+        "due_time": { "type": ["string", "null"], "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "owner": { "type": ["string", "null"], "maxLength": 80, "description": "Who must act: You for the mailbox owner, otherwise the person's name. null if unclear." },
+        "from": { "type": ["string", "null"], "maxLength": 120, "description": "Sender name of the message the item comes from." },
+        "source": { "type": "string", "enum": ["gmail", "outlook_mail", "teams", "slack"] },
+        "ref": { "type": "string", "maxLength": 300, "description": "Thread ID (Gmail), message or conversation ID (Outlook) or Message_ts (Slack) exactly as a tool returned it." },
+        "link": { "type": ["string", "null"], "maxLength": 1000, "description": "viewUrl, webLink or Slack Permalink exactly as a tool returned it, or null." },
+        "received_at": { "type": ["string", "null"], "maxLength": 40, "description": "ISO 8601 date-time of the newest message this item is based on, or null if the source gives no reliable timestamp." },
+        "meeting_ref": { "type": ["string", "null"], "maxLength": 300, "description": "ref of a related meeting, or null." },
+        "needs_reply": { "type": "boolean", "description": "true if someone is waiting for his answer." },
+        "send_to_name": { "type": ["string", "null"], "maxLength": 80, "description": "access_request only (required there): the person the email names as the one who must get or approve the access, as written. null on other kinds." },
+        "send_to_email": { "type": ["string", "null"], "maxLength": 120, "description": "access_request only: that person's address copied exactly as written in the email, or null when none is written. Never guess." },
+        "draft_subject": { "type": ["string", "null"], "minLength": 1, "maxLength": 120, "description": "access_request only (required there): subject of the message he can send to that person. Same language as the request." },
+        "draft_body": { "type": ["string", "null"], "minLength": 1, "maxLength": 600, "description": "access_request only (required there): plain text message to that person: who asked, what access, for whom, a clear ask to accept or decline by reply. No links, no signature." },
+        "sent_at": { "type": ["string", "null"], "maxLength": 40, "description": "access_request update only: ISO 8601 time of his sent message that passed the request on. null otherwise." },
+        "sent_ref": { "type": ["string", "null"], "maxLength": 300, "description": "access_request update only: ID of that sent message exactly as a tool returned it." },
+        "answer": { "type": ["string", "null"], "enum": ["accepted", "declined", "answered", null], "description": "access_request update only: the reply from the person he passed it to. answered when it is unclear." },
+        "answer_at": { "type": ["string", "null"], "maxLength": 40, "description": "access_request update only: ISO 8601 time of that reply." },
+        "answer_ref": { "type": ["string", "null"], "maxLength": 300, "description": "access_request update only: ID of that reply exactly as a tool returned it." },
+        "excerpt": { "type": ["string", "null"], "maxLength": 1500, "description": "Mail or Slack items with needs_reply true, never access_request: the part of the message text that holds the request, copied exactly from the text you read, at most 1500 characters. null when you only saw a preview. Discarded when it is not found in the tool results." },
+        "reply_draft": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["state"],
+          "description": "Mail or Slack items with needs_reply true, never access_request and never a mail that only asks him to approve or act in another system. ready: the reply needs nothing from him. needs_input: it depends on details or a decision only he can give. null otherwise.",
+          "properties": {
+            "state": { "type": "string", "enum": ["ready", "needs_input"] },
+            "body": { "type": ["string", "null"], "maxLength": 1500, "description": "state ready only (required there): the reply as plain text in his voice, in the language of the message it answers, no links. Never invent a name, number, date or decision." },
+            "questions": {
+              "type": "array",
+              "maxItems": 6,
+              "description": "state needs_input only (at least one): exactly the details or decisions needed.",
+              "items": { "$ref": "#/$defs/question" }
+            }
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_]{1,40}$", "description": "A stable lowercase name for the kind of detail, for example approver_name, budget_amount or decision. Reuse the key of a remembered detail when it is the same kind." },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80, "description": "What he reads, for example Approver name." },
+        "hint": { "type": ["string", "null"], "maxLength": 120, "description": "A short help text, or null." }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "detail", "importance", "evidence"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "importance": { "type": "string", "enum": ["high", "medium", "low"] },
+        "evidence": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/ref" } }
+      }
+    }
+  }
+}

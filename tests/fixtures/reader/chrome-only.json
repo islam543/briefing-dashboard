@@ -1,0 +1,9 @@
+{
+ "running": ["safari", "chrome"],
+ "tabs": {
+  "safari": [{"url": "https://www.example.org/"}, {"url": "https://outlook.example.com/mail/0/"}],
+  "chrome": [{"url": "https://outlook.office.com/mail/inbox", "rows": [
+   {"ref": "AAMkChromeRow0000000001=", "label": "Unread Finance Team Invoice approval 8:00 AM Please approve invoice 42.", "unread": true}
+  ]}]
+ }
+}

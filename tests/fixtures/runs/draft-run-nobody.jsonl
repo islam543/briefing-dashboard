@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","cwd":"/tmp/briefing-work","session_id":"fake-session-draft-run","tools":["ToolSearch"],"mcp_servers":[],"model":"claude-sonnet-5-5","permissionMode":"dontAsk","apiKeySource":"none"}
+{"type":"result","subtype":"success","is_error":false,"num_turns":2,"duration_ms":6000,"usage":{"output_tokens":120},"modelUsage":{"claude-sonnet-5-5":{"outputTokens":120}},"structured_output":{"text":"wrong key"}}
