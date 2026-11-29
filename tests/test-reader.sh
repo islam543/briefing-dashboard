@@ -1514,6 +1514,14 @@ USERHOME=$TMPROOT/user
 FAKEBIN="$TMPROOT/fake bin"
 mkdir -p $USERHOME "$FAKEBIN"
 cp $ROOT/tests/fake-claude.sh "$FAKEBIN/claude" && chmod 700 "$FAKEBIN/claude"
+# refresh.sh runs on the real clock, and store.js drops old items (mail after 7 days, a deadline 14 days past
+# due). So the run logs these cases replay get dates near today: fixed dates made the cases fail from late
+# November 2026 on. The mail text in the logs is not touched.
+FRESH=$TMPROOT/fresh-runs; mkdir -p $FRESH
+for f in reader-valid.jsonl reader-app-valid.jsonl; do
+  sed -e "s/2026-11-12/$(date -v+2d '+%Y-%m-%d')/g" -e "s/2026-11-09T/$(date -v-1d '+%Y-%m-%d')T/g" \
+      -e "s/2026-11-08T/$(date -v-2d '+%Y-%m-%d')T/g" $FIX/$f > $FRESH/$f
+done
 typeset -a XENV
 TRACE=""
 rbegin() {
@@ -1524,7 +1532,7 @@ rbegin() {
   rm -f $H/bin/learn.sh $H/bin/revise-skill.sh
   print -r -- "CLAUDE_BIN=\"$FAKEBIN/claude\"" > $H/config
   S=$H/data/store.json; O=$H/work/outlook.json; TRACE=$H/trace.log
-  XENV=(FAKE_CLAUDE_TRACE=$TRACE FAKE_CLAUDE_STDIN=$H/stdin.txt FAKE_CLAUDE_LOG=$FIX/reader-valid.jsonl
+  XENV=(FAKE_CLAUDE_TRACE=$TRACE FAKE_CLAUDE_STDIN=$H/stdin.txt FAKE_CLAUDE_LOG=$FRESH/reader-valid.jsonl
         BRIEFING_OWA_FAKE=$RFX/inbox.json BRIEFING_OWA_FAKE_TRACE=$H/owa-trace.txt
         BRIEFING_OLK_FAKE=$OLK_CLOSED BRIEFING_OLK_FAKE_TRACE=$H/olk-trace.txt
         BRIEFING_CONNECTOR_WAIT_SECS=0 BRIEFING_RETRY_DELAY_SECS=0)
@@ -1737,7 +1745,7 @@ fresh_app() {
 
 rbegin "refresh, route app: Outlook is read, the browser is not; full text reaches the prompt; items have no link; file deleted; seen list has the app refs"
 fresh_app > $H/app.json
-XENV[3]=FAKE_CLAUDE_LOG=$FIX/reader-app-valid.jsonl
+XENV[3]=FAKE_CLAUDE_LOG=$FRESH/reader-app-valid.jsonl
 XENV[6]=BRIEFING_OLK_FAKE=$H/app.json
 run_refresh; eq $RC 0 "exit code"
 [[ -e $H/owa-trace.txt ]] && ERRS+=("the browser was asked")

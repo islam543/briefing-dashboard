@@ -26,6 +26,39 @@ Steps for Claude Code:
 
 Do not clone this repository to install it: the Dock app is not in the source tree, only in the release package.
 
+## What it needs to run well
+
+Keep these true and the page stays up to date without any attention.
+
+**Always**
+
+| Rule | Why | If it is not true |
+|---|---|---|
+| The Mac is on and he is logged in at the update times (07:00 to 21:00, every two hours by default). | The built-in Mac scheduler starts each update, and only while he is logged in. | A run missed during sleep happens once on wake. A Mac that is shut down shows old data until the next update time. |
+| Claude Code stays signed in with his Claude account (a claude.ai sign-in, not an API key). | Every update runs on his own Claude subscription. | The page says Claude is signed out and keeps the last good data. |
+| Gmail, Google Calendar and Slack are connected in Claude (Settings, then Connectors). | Claude reads each source through his own connector (Claude's built-in sign-in link to that service). | A source that is not connected shows as not connected at the top of the page. The other sources still update. |
+| His Claude usage has room. | An update is skipped when his 5-hour usage is at 80% or more. | The page says it skipped an update, and it tries again at the next hour. |
+
+The Briefing Dashboard window does **not** need to be open. Updates run in the background. He opens the app only to read the page.
+
+**For Outlook mail read from the browser**
+
+Outlook is read from his signed-in Outlook Web tab in Chrome or Safari. Until the Microsoft 365 connector is connected, this is the only Outlook route.
+
+| Rule | Why |
+|---|---|
+| Chrome (or Safari) is open at the update times, with Outlook Web signed in and showing the inbox. | The app reads the inbox list from that tab. A closed browser, or a tab showing the sign-in page, means no Outlook mail in that update. |
+| "Allow JavaScript from Apple Events" is switched on, once. Chrome: View, Developer. Safari: Settings, Advanced, show features for web developers, then the Developer tab. | Without it macOS does not let the app read the tab. |
+| The Outlook tab is the selected tab in its browser window. Another app may be in front, and in Chrome the window may be covered or on another desktop. | A tab that sits behind another tab stops receiving new mail, so the app would read an old list. |
+| Focused Inbox is off, and Outlook Web is in English. | With Focused Inbox on, mail under "Other" is not seen. Unread mail is recognised by the English word "Unread". |
+| For full message text (optional, Chrome only): in Outlook Web set "Mark as read" to "Don't automatically mark items as read" and read receipts to "Never send a response", turn on "Read full messages from Outlook Web in Chrome" in the page's Settings, and keep the Chrome window at least partly visible on screen (not minimised, not fully covered, not on another desktop). | To read a message the app selects it in the list. The two Outlook settings stop that from marking mail as read or sending a receipt. When the window is hidden, that update reads previews only (sender, subject, time and about 250 characters). |
+
+The Outlook app for Mac ("New Outlook") cannot be read: it gives other apps no access to its mail. Use the browser tab.
+
+**What it never does**
+
+It never sends, deletes, moves or marks mail, and never posts to Slack. Reply drafts are text on the page: he copies a draft, pastes it into his own reply and sends it himself.
+
 ## How it works
 
 ```
